@@ -1,3 +1,5 @@
+import { initAnalytics } from "./js/analytics.js";
+import { initAnalyticsDashboard } from "./js/analytics-dashboard.js";
 import { initNavigation } from "./js/navigation.js";
 import { initSidebar } from "./js/sidebar.js";
 import { initAccountPanels } from "./js/account-panels.js";
@@ -18,3 +20,7 @@ initExperience();
 initThemeSettings(accountPanels);
 initSidebar(navigation);
 initMobileLayout({ navigation, accountPanels, tooltips });
+try {
+  const analytics = initAnalytics(navigation);
+  initAnalyticsDashboard(navigation, analytics);
+} catch { /* Portfolio interactions remain independent of analytics. */ }

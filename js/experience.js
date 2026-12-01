@@ -72,6 +72,8 @@ export function initExperience() {
     summary.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
       event.preventDefault();
+      document.dispatchEvent(new CustomEvent("vladlin:track", { detail: { name: "experience_toggle",
+        properties: { role: card.dataset.role, open: !targetOpen } } }));
       animateTo(!targetOpen);
     });
     card.addEventListener("toggle", () => {

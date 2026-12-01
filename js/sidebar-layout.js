@@ -47,6 +47,9 @@
       if (event.target === content.parentElement && event.propertyName === "width") finishAnimation();
     });
 
+    const emit = (action) => document.dispatchEvent(new CustomEvent("vladlin:track", { detail: {
+      name: "sidebar_changed", properties: { action, width: state.width } } }));
+
     function persist() {
       try {
         localStorage.setItem(storageKey, JSON.stringify(state));
@@ -76,7 +79,10 @@
       root.classList.remove("is-sidebar-resizing");
       if (resize.hasPointerCapture(previous.pointerId)) resize.releasePointerCapture(previous.pointerId);
       render();
-      if (!cancel) persist();
+      if (!cancel) {
+        persist();
+        if (state.width !== previous.width) emit("resize");
+      }
     }
 
     function toggleSidebar() {
@@ -91,6 +97,7 @@
       if (state.collapsed && (content.contains(document.activeElement) || document.activeElement === resize)) rail.focus({ preventScroll: true });
       render();
       persist();
+      emit(state.collapsed ? "collapse" : "expand");
     }
 
     rail.addEventListener("click", toggleSidebar);
@@ -125,7 +132,9 @@
       };
       if (!(event.key in widths) || event.altKey || event.ctrlKey || event.metaKey) return;
       event.preventDefault();
+      const previousWidth = state.width;
       state.width = clamp(widths[event.key]);
+      if (state.width !== previousWidth) emit("resize");
       render();
       persist();
     });

@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+RewriteEngine On
+RewriteRule "(^|/)\." - [F]
+RewriteRule "^(app|database|scripts|tests|codex-activity)(/|$)" - [F]

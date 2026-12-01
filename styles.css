@@ -1360,9 +1360,20 @@ svg {
 }
 
 .about-illustration {
+  --cat-art-height: 112px;
+  --cat-art-width: calc(var(--cat-art-height) * 1120 / 887);
   position: relative;
-  align-self: stretch;
-  min-height: 0;
+  width: var(--cat-art-width);
+  align-self: start;
+  justify-self: end;
+}
+#about .about-illustration {
+  justify-self: start;
+  margin-left: 14px;
+}
+.cat-stage {
+  position: relative;
+  width: var(--cat-art-width);
 }
 
 .about-story {
@@ -1500,13 +1511,11 @@ a.about-award:focus-visible {
 /* Cat animation and speech */
 
 .about-illustration .animated-cat {
-  position: absolute;
-  inset: 0 0 0 auto;
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  aspect-ratio: 1774 / 887;
+  width: var(--cat-art-width);
+  height: var(--cat-art-height);
+  max-width: none;
+  aspect-ratio: 1120 / 887;
   image-rendering: pixelated;
 }
 
@@ -1634,9 +1643,12 @@ a.about-award:focus-visible {
 
 .cat-speech {
   position: absolute;
+  min-height: 36px;
   z-index: 3;
-  right: 100px;
+  left: 0;
   top: 0;
+  width: max-content;
+  max-width: none;
   padding: 9px 12px;
   background: var(--tooltip-surface);
   color: var(--ink-on-accent);
@@ -1654,7 +1666,7 @@ a.about-award:focus-visible {
 .cat-speech::after {
   position: absolute;
   top: calc(100% + 3px);
-  right: 36px;
+  left: var(--speech-tail-left, 24px);
   width: 6px;
   height: 6px;
   background: var(--tooltip-surface);
@@ -1770,10 +1782,9 @@ html.unavailable-document {
 /* Responsive: (max-width: 900px) */
 
 @media (max-width: 900px) {
-  .about-illustration .animated-cat {
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
+  .about-illustration {
+    --cat-art-height: 160px;
+    justify-self: start;
   }
   :root {
     --mobile-header-height: calc(64px + env(safe-area-inset-top, 0px));
@@ -2040,24 +2051,20 @@ html.unavailable-document {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .about-illustration {
-    width: min(100%, 360px);
-    height: 160px;
-    justify-self: center;
-  }
   .cat-speech {
-    right: min(100px, 25vw);
-    top: 0;
-    max-width: calc(100% - 12px);
+    min-height: 34px;
     padding: 8px 10px;
     font-size: 11px;
-    white-space: normal;
   }
   .about-facts {
     gap: 4px;
   }
   .about-fact {
     padding: 12px 0;
+  }
+  #about .about-illustration {
+    margin-left: 0;
+    margin-top: 8px;
   }
   .skill-group {
     padding: 20px;

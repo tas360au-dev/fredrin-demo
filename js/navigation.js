@@ -38,6 +38,7 @@ export function initNavigation() {
       );
     }
     listeners.forEach((listener) => listener(activePanel.id));
+    document.dispatchEvent(new CustomEvent("vladlin:section-change"));
   }
 
   function navigate(sectionId) {
@@ -57,8 +58,8 @@ export function initNavigation() {
 
   document.addEventListener("keydown", (event) => {
     if (!event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return;
-    const digit = event.code.match(/^(?:Digit|Numpad)([1-5])$/)?.[1] ?? event.key;
-    if (!/^[1-5]$/.test(digit)) return;
+    const digit = event.code.match(/^(?:Digit|Numpad)([1-6])$/)?.[1] ?? event.key;
+    if (!/^[1-6]$/.test(digit)) return;
     const link = links[Number(digit) - 1];
     if (!link) return;
     event.preventDefault();
@@ -74,6 +75,7 @@ export function initNavigation() {
   return {
     links,
     navigate,
+    current: () => panels.find((panel) => !panel.hidden)?.id ?? "about",
     onChange(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);

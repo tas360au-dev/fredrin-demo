@@ -174,7 +174,11 @@
     function selectTheme(base) {
       const next = base ?? ((pendingBase ?? root.dataset.theme) === "dark" ? "light" : "dark");
       if (next === root.dataset.theme && !transition) return;
-      transitionAppearance(() => save({ ...saved, base: next }), { animate: true, base: next });
+      transitionAppearance(() => {
+        save({ ...saved, base: next });
+        document.dispatchEvent(new CustomEvent("vladlin:track", { detail: { name: "theme_changed",
+          properties: { base: next, source: "header" } } }));
+      }, { animate: true, base: next });
     }
 
     button?.addEventListener("click", () => selectTheme());

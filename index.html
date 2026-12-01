@@ -12,8 +12,9 @@
     <script src="theme.js"></script>
     <script src="js/sidebar-layout.js"></script>
     <link rel="stylesheet" href="themes.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261201-analytics-fixes-1" />
     <link rel="stylesheet" href="theme-settings.css" />
+    <link rel="stylesheet" href="analytics.css?v=20261201-analytics-fixes-1" />
     <script src="navigation.js" type="module"></script>
   </head>
   <body>
@@ -41,7 +42,7 @@
 
         <div class="sidebar-footer">
           <p>You're hiring · <span>Applied</span></p>
-          <a class="help-button" href="mailto:sairix@gmail.com">
+          <a class="help-button" data-contact-method="email" data-contact-placement="sidebar" href="mailto:sairix@gmail.com">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m3 7 9 6 9-6" />
@@ -87,6 +88,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             <span>Contact</span>
           </a>
+          <a href="#analytics" id="nav-analytics" aria-controls="analytics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8" /></svg>
+            <span>Analytics</span>
+          </a>
         </div>
 
         <div class="account-actions">
@@ -126,7 +131,7 @@
             </ul>
           </section>
           <div id="profile-menu" class="profile-menu" role="region" aria-label="Account details" aria-hidden="true" inert>
-            <a class="profile-email" href="mailto:sairix@gmail.com">
+            <a class="profile-email" data-contact-method="email" data-contact-placement="profile" href="mailto:sairix@gmail.com">
               <span class="profile-menu-avatar"><img src="assets/profile-avatar.jpg" alt="" /></span>
               <span>sairix@gmail.com</span>
             </a>
@@ -148,7 +153,8 @@
             <p>I build digital products where design, code, content, AI and real-world use all collide.</p>
           </header>
           <div class="about-illustration" role="button" tabindex="0" aria-label="Talk to the cat" aria-controls="cat-speech">
-            <svg class="animated-cat" aria-hidden="true" viewBox="0 0 1774 887" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <div class="cat-stage">
+            <svg class="animated-cat" aria-hidden="true" viewBox="330 0 1120 887" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <image id="animated-cat-source" href="assets/about-cat.webp" width="1774" height="887" image-rendering="pixelated" />
                 <mask id="animated-cat-base-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1774" height="887">
@@ -179,6 +185,8 @@
                 </mask>
                 <clipPath id="cat-paw-clip"><rect x="940" y="627" width="164" height="108" /></clipPath>
               </defs>
+              <!-- Speech attaches to the left of the face in artwork coordinates. -->
+              <circle class="cat-speech-anchor" cx="700" cy="385" r="0" data-head-top="130" />
               <rect x="940" y="645" width="145" height="80" fill="var(--cat-paw-underlay)" />
               <use href="#animated-cat-source" mask="url(#animated-cat-base-mask)" />
               <!-- The neck overlaps the cutout so head movement cannot reveal a seam. -->
@@ -210,6 +218,7 @@
               <rect class="cat-hit-area" width="1774" height="887" />
             </svg>
             <span id="cat-speech" class="cat-speech" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
           </div>
           <article class="section-card about-story">
             <p>With 20+ years across product design, UX, UI and development, I can see the whole machine - weak logic, broken flows, messy content, technical gaps and bad assumptions before they become expensive.</p>
@@ -262,7 +271,7 @@
           </li>
           <li class="experience-entry" data-color="slate">
             <span class="experience-dates">Feb-Apr 2026</span>
-            <details class="experience-card" open>
+            <details class="experience-card" data-role="experience-1" open>
               <summary class="experience-entry-heading">
                 <span class="experience-initial" aria-hidden="true">P</span>
                 <h2>Product Designer &amp; UX Consultant (Contract)</h2>
@@ -282,7 +291,7 @@
           </li>
           <li class="experience-entry" data-color="amber">
             <span class="experience-dates">2023 – Present</span>
-            <details class="experience-card" open>
+            <details class="experience-card" data-role="experience-2" open>
               <summary class="experience-entry-heading">
                 <span class="experience-initial" aria-hidden="true">F</span>
                 <h2>Founder &amp; Product Designer</h2>
@@ -306,7 +315,7 @@
           </li>
           <li class="experience-entry" data-color="red">
             <span class="experience-dates">2021 – 2023</span>
-            <details class="experience-card">
+            <details class="experience-card" data-role="experience-3">
               <summary class="experience-entry-heading">
                 <span class="experience-initial" aria-hidden="true">I</span>
                 <h2>Interaction Engineer</h2>
@@ -329,7 +338,7 @@
           </li>
           <li class="experience-entry" data-color="blue">
             <span class="experience-dates">2019 – 2021</span>
-            <details class="experience-card">
+            <details class="experience-card" data-role="experience-4">
               <summary class="experience-entry-heading">
                 <span class="experience-initial" aria-hidden="true">C</span>
                 <h2>Co-Founder &amp; Product Designer</h2>
@@ -350,7 +359,7 @@
           </li>
           <li class="experience-entry" data-color="green">
             <span class="experience-dates">2010 – 2019</span>
-            <details class="experience-card">
+            <details class="experience-card" data-role="experience-5">
               <summary class="experience-entry-heading">
                 <span class="experience-initial" aria-hidden="true">S</span>
                 <h2>Senior UI/UX Designer</h2>
@@ -370,7 +379,7 @@
           </li>
           <li class="experience-entry" data-color="steel">
             <span class="experience-dates">2005 – 2010</span>
-            <details class="experience-card">
+            <details class="experience-card" data-role="experience-6">
               <summary class="experience-entry-heading">
                 <span class="experience-initial" aria-hidden="true">W</span>
                 <h2>Web Designer &amp; Developer</h2>
@@ -484,6 +493,107 @@
         </div>
       </section>
 
+      <section id="analytics" class="content-panel" aria-labelledby="nav-analytics" hidden>
+        <div class="analytics-shell">
+          <div class="analytics-page-heading">
+            <header class="section-heading">
+              <p class="section-eyebrow">Product Analytics Dashboard</p>
+              <h1>How people explore this portfolio</h1>
+              <p>What gets explored, what leads to contact, and what to improve next.</p>
+            </header>
+            <div class="analytics-heading-actions">
+              <div class="analytics-tools">
+                <label class="sr-only" for="analytics-period">Statistics period</label>
+                <select id="analytics-period" data-period>
+                  <option value="1">Today</option>
+                  <option value="7" selected>Last 7 days</option>
+                  <option value="30">Last 30 days</option>
+                  <option value="0">All time</option>
+                </select>
+                <button type="button" class="analytics-button" data-refresh>Refresh</button>
+              </div>
+              <div class="analytics-meta" role="status">
+                <span data-load-status>Connecting to real portfolio activity…</span>
+                <span data-updated></span>
+              </div>
+            </div>
+          </div>
+          <section class="analytics-card meo-analytics" data-detail="meo" aria-labelledby="meo-analytics-title">
+            <div class="analytics-card-heading">
+              <h2 id="meo-analytics-title">Meo Analytics</h2>
+            </div>
+            <div class="meo-main">
+              <div class="meo-clock-panel">
+                <div class="meo-clock-heading"><p class="meo-clock-label">Total coding time</p></div>
+                <div class="meo-clock-line">
+                  <output class="meo-clock" data-meo-clock><span data-meo-clock-main>—</span><span class="meo-clock-fraction" data-meo-clock-fraction></span></output>
+                  <p class="meo-insight" data-meo-insight aria-hidden="true"></p>
+                </div>
+              </div>
+              <div class="meo-cat-area">
+                <div data-meo-cat></div>
+              </div>
+              <dl class="meo-metrics">
+                <div><dt>Total pets</dt><dd data-meo-pets>—</dd></div>
+                <div><dt>Unique admirers</dt><dd data-meo-admirers>—</dd></div>
+                <div><dt>Pets per coding minute</dt><dd data-meo-distractions>—</dd></div>
+                <div><dt>Sessions with 10+ pets</dt><dd data-meo-conversion>—</dd></div>
+              </dl>
+            </div>
+          </section>
+          <div class="analytics-metrics" data-analytics="metrics">
+            <div class="analytics-metric"><span class="analytics-metric-label">Visitors</span><strong>—</strong><small>Waiting for data</small></div>
+            <div class="analytics-metric"><span class="analytics-metric-label">Sessions</span><strong>—</strong><small>Waiting for data</small></div>
+            <div class="analytics-metric"><span class="analytics-metric-label">Opened a project</span><strong>—</strong><small>Waiting for data</small></div>
+            <div class="analytics-metric"><span class="analytics-metric-label">Selected a contact</span><strong>—</strong><small>Waiting for data</small></div>
+          </div>
+          <section class="analytics-card analytics-playground" data-detail="interactive" aria-labelledby="analytics-playground-title">
+            <div class="analytics-card-heading">
+              <h2 id="analytics-playground-title">Interactions &amp; achievements</h2>
+            </div>
+            <div data-analytics="interactive"><p class="analytics-empty">Loading real interactions…</p></div>
+            <details class="analytics-playground-details">
+              <summary>Other interactions</summary>
+              <div data-analytics="interactive-details"></div>
+            </details>
+          </section>
+          <div class="analytics-top">
+            <section class="analytics-card analytics-observations" aria-labelledby="analytics-insights-title">
+              <div class="analytics-card-heading">
+                <h2 id="analytics-insights-title">What the data says</h2>
+                <div class="analytics-insight-controls" data-insight-controls hidden>
+                  <span data-insight-position></span>
+                  <button type="button" data-insight-step="-1" aria-label="Previous fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>
+                  <button type="button" data-insight-step="1" aria-label="Next fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>
+                </div>
+              </div>
+              <div class="analytics-insights" data-analytics="insights" tabindex="0" role="region" aria-label="Portfolio observations" aria-roledescription="carousel"><p class="analytics-empty">Loading observations…</p></div>
+            </section>
+            <section class="analytics-card" aria-labelledby="analytics-trend-title">
+              <h2 id="analytics-trend-title">Visits over time</h2>
+              <p class="analytics-help">Sessions with activity per UTC day.</p>
+              <div data-analytics="trend"></div>
+            </section>
+          </div>
+          <section class="analytics-card analytics-current" aria-labelledby="analytics-current-title">
+            <div class="analytics-card-heading">
+              <h2 id="analytics-current-title">Your current session</h2>
+            </div>
+            <div data-analytics="current"></div>
+          </section>
+          <div class="analytics-detail-heading"><h2>Explore the details</h2></div>
+          <details class="analytics-details" data-detail="sections"><summary><strong>Sections</strong><small data-summary="sections">Where attention goes</small></summary><div class="analytics-detail-body"><div data-analytics="sections"></div></div></details>
+<details class="analytics-details" data-detail="projects"><summary><strong>Projects</strong><small data-summary="projects">Which work gets opened</small></summary><div class="analytics-detail-body"><div data-analytics="projects"></div></div></details>
+<details class="analytics-details" data-detail="contacts"><summary><strong>Contacts</strong><small data-summary="contacts">How people choose to reach out</small></summary><div class="analytics-detail-body"><div data-analytics="contacts"></div></div></details>
+<details class="analytics-details" data-detail="devices"><summary><strong>Devices & browsers</strong><small data-summary="devices">Approximate platform categories</small></summary><div class="analytics-detail-body"><div data-analytics="devices"></div></div></details>
+<details class="analytics-details" data-detail="sessions"><summary><strong>Visitors & sessions</strong><small data-summary="sessions">Anonymous journeys</small></summary><div class="analytics-detail-body"><div data-analytics="sessions"></div><button type="button" class="analytics-button analytics-pagination" data-more-sessions hidden>Load older sessions</button><div class="analytics-session-detail" data-analytics="session-detail" aria-live="polite"></div></div></details>
+<details class="analytics-details" data-detail="errors"><summary><strong>Unavailable pages</strong><small data-summary="errors">404 and Urban CMS paths</small></summary><div class="analytics-detail-body"><div data-analytics="error-counts"></div><h3>Recent paths to unavailable pages</h3><div data-analytics="error-history"></div><div class="analytics-session-detail" data-analytics="error-detail" aria-live="polite"></div></div></details>
+<details class="analytics-details" data-detail="events"><summary><strong>Event explorer</strong><small data-summary="events">Accepted events and properties</small></summary><div class="analytics-detail-body"><div class="analytics-filters"><label>Event type <select data-event-filter aria-label="Filter events by type"></select></label></div><div data-analytics="events"></div><button type="button" class="analytics-button analytics-pagination" data-more-events hidden>Load next 10 events</button></div></details>
+<details class="analytics-details" data-detail="rules"><summary><strong>How metrics work</strong><small>Definitions, collection rules and interpretation notes.</small></summary><div class="analytics-detail-body"><div data-analytics="rules"></div></div></details>
+
+        </div>
+      </section>
+
       <section id="contact" class="content-panel" aria-labelledby="nav-contact" hidden>
         <header class="section-heading">
           <p class="section-eyebrow">Get in touch</p>
@@ -492,19 +602,19 @@
         </header>
         <ul class="contact-links">
           <li>
-            <a href="mailto:sairix@gmail.com">
+            <a data-contact-method="email" data-contact-placement="contact" href="mailto:sairix@gmail.com">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
               <span>sairix@gmail.com</span>
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/vla-dis/" target="_blank" rel="noopener noreferrer">
+            <a data-contact-method="linkedin" data-contact-placement="contact" href="https://www.linkedin.com/in/vla-dis/" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7.5 10.5v7M11.5 17.5v-7m0 3a3 3 0 0 1 6 0v4" /><circle cx="7.5" cy="7.3" r=".8" /></svg>
               <span>LinkedIn</span>
             </a>
           </li>
           <li>
-            <a href="https://wa.me/+61450332832" target="_blank" rel="noopener noreferrer">
+            <a data-contact-method="whatsapp" data-contact-placement="contact" href="https://wa.me/+61450332832" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.1Z" /><path d="m8.6 7.4 1.7 2.4-1 1.2a8 8 0 0 0 3.7 3.7l1.2-1 2.4 1.7c-.6 1.6-1.8 2-3.3 1.4a12.1 12.1 0 0 1-6.1-6.1c-.6-1.5-.2-2.7 1.4-3.3Z" /></svg>
               <span>Whatsapp</span>
             </a>
@@ -521,7 +631,7 @@
             </summary>
             <div class="column-body">
             <div class="column-cards">
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="your-next-project" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Your Next Project</h3>
@@ -544,7 +654,7 @@
             </summary>
             <div class="column-body">
             <div class="column-cards">
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="tas360" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Tas360</h3>
@@ -558,12 +668,12 @@
                   <li data-tag="full-stack-development" data-color="green">Full-stack Development</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://tas360.au" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
-                  <a href="https://vladis.dev/tas360.html" target="_blank" rel="noopener noreferrer">Project Overview<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="website" href="https://tas360.au" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="overview" href="https://vladis.dev/tas360.html" target="_blank" rel="noopener noreferrer">Project Overview<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="bentar8" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Bentar8</h3>
@@ -577,11 +687,11 @@
                   <li data-tag="full-stack-development" data-color="green">Full-stack Development</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://bentar8.com/for-properties" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="website" href="https://bentar8.com/for-properties" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="bentar8processor" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Bentar8Processor</h3>
@@ -595,11 +705,11 @@
                   <li data-tag="ux-ui" data-color="blue">UX/UI</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://vladis.dev/bentarprocessor.html" target="_blank" rel="noopener noreferrer">Project Overview<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="overview" href="https://vladis.dev/bentarprocessor.html" target="_blank" rel="noopener noreferrer">Project Overview<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="balibase" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>BaliBase</h3>
@@ -613,7 +723,7 @@
                   <li data-tag="ux-ui" data-color="blue">UX/UI</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://vladis.dev/balibase.html" target="_blank" rel="noopener noreferrer">Project Overview<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="overview" href="https://vladis.dev/balibase.html" target="_blank" rel="noopener noreferrer">Project Overview<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
@@ -636,7 +746,7 @@
             </summary>
             <div class="column-body">
             <div class="column-cards">
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="urban-cms" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Urban CMS</h3>
@@ -650,11 +760,11 @@
                   <li data-tag="design-systems" data-color="teal">Design Systems</li>
                 </ul>
                 <div class="project-links">
-                  <a href="403.html">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="unavailable" href="403.html">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="compass" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Compass</h3>
@@ -669,13 +779,13 @@
                   <li data-tag="frontend-development" data-color="mint">Frontend Development</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://vladis.dev/old/compass.html" target="_blank" rel="noopener noreferrer">Case Study<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
-                  <a href="https://www.compass.info/" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="case_study" href="https://vladis.dev/old/compass.html" target="_blank" rel="noopener noreferrer">Case Study<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="website" href="https://www.compass.info/" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
               
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="hamilton-centre" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Hamilton Centre</h3>
@@ -689,13 +799,13 @@
                   <li data-tag="design-systems" data-color="teal">Design Systems</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://vladis.dev/old/hamilton.html" target="_blank" rel="noopener noreferrer">Case Study<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
-                  <a href="https://www.figma.com/proto/2Ra0ev1QH44RofdeVaNB4a/Hamilton-Centre%3A-Website-Design?type=design&amp;node-id=505-8821&amp;t=X4Jx99LfF3jQFEFo-1&amp;scaling=min-zoom&amp;page-id=505%3A8820&amp;starting-point-node-id=505%3A8821&amp;show-proto-sidebar=1&amp;mode=design" target="_blank" rel="noopener noreferrer">Figma Prototypes<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
-                  <a href="https://www.hamiltoncentre.org.au/" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="case_study" href="https://vladis.dev/old/hamilton.html" target="_blank" rel="noopener noreferrer">Case Study<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="prototype" href="https://www.figma.com/proto/2Ra0ev1QH44RofdeVaNB4a/Hamilton-Centre%3A-Website-Design?type=design&amp;node-id=505-8821&amp;t=X4Jx99LfF3jQFEFo-1&amp;scaling=min-zoom&amp;page-id=505%3A8820&amp;starting-point-node-id=505%3A8821&amp;show-proto-sidebar=1&amp;mode=design" target="_blank" rel="noopener noreferrer">Figma Prototypes<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="website" href="https://www.hamiltoncentre.org.au/" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="bridge-partners" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Bridge Partners</h3>
@@ -709,13 +819,13 @@
                   <li data-tag="prototyping" data-color="sand">Prototyping</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://vladis.dev/old/bp.html" target="_blank" rel="noopener noreferrer">Case Study<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
-                  <a href="https://www.figma.com/proto/tPxH7Eu7ucBAZ82vuCvu5E/Bridge-Partner--UX---Design-Exploration?type=design&amp;node-id=1-3&amp;t=8XNhzwOsEMBAKxQh-1&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A3&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Figma Wireframes<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
-                  <a href="https://www.figma.com/proto/tPxH7Eu7ucBAZ82vuCvu5E/Bridge-Partner--UX---Design-Exploration?type=design&amp;node-id=229-11173&amp;t=L6L4KR1CyeswJzT1-1&amp;scaling=min-zoom&amp;page-id=229%3A11172&amp;starting-point-node-id=229%3A11173&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Figma Prototypes<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="case_study" href="https://vladis.dev/old/bp.html" target="_blank" rel="noopener noreferrer">Case Study<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="wireframes" href="https://www.figma.com/proto/tPxH7Eu7ucBAZ82vuCvu5E/Bridge-Partner--UX---Design-Exploration?type=design&amp;node-id=1-3&amp;t=8XNhzwOsEMBAKxQh-1&amp;scaling=min-zoom&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A3&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Figma Wireframes<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="prototype" href="https://www.figma.com/proto/tPxH7Eu7ucBAZ82vuCvu5E/Bridge-Partner--UX---Design-Exploration?type=design&amp;node-id=229-11173&amp;t=L6L4KR1CyeswJzT1-1&amp;scaling=min-zoom&amp;page-id=229%3A11172&amp;starting-point-node-id=229%3A11173&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Figma Prototypes<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="previous-portfolio" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Previous Portfolio</h3>
@@ -729,7 +839,7 @@
                   <li data-tag="frontend-development" data-color="mint">Frontend Development</li>
                 </ul>
                 <div class="project-links">
-                  <a href="https://vladis.dev/old/" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
+                  <a data-link-type="website" href="https://vladis.dev/old/" target="_blank" rel="noopener noreferrer">Website<svg class="external-link-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M3 3.5h5.5V9" /></svg></a>
                 </div>
                               </div>
               </details>
@@ -744,7 +854,7 @@
             <div class="column-body">
             <div class="column-cards">
               
-              <details class="ticket-card project-card" open>
+              <details class="ticket-card project-card" data-project="enlang" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Enlang</h3>

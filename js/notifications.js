@@ -1,27 +1,25 @@
+import { achievements } from "./analytics-definitions.js";
+
 export function initNotifications() {
   const panel = document.getElementById("notifications-panel");
   const bell = document.querySelector(".notification-button");
   const markAll = panel?.querySelector("[data-mark-all-read]");
-  const items = [...(panel?.querySelectorAll("[data-notification-id]") ?? [])];
-  if (!panel || !bell || !markAll || !items.length) return;
-
+  const list = panel?.querySelector(".notifications-list");
+  if (!panel || !bell || !markAll || !list) return;
   const storageKey = "fredrin-read-notifications";
-  const knownIds = new Set(items.map((item) => item.dataset.notificationId));
+  let readIds = load();
+  const items = () => [...list.querySelectorAll("[data-notification-id]")];
 
-  function loadReadIds(fallback = new Set()) {
+  function load(fallback = new Set()) {
     try {
       const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      return new Set(Array.isArray(stored) ? stored.filter((id) => knownIds.has(id)) : []);
-    } catch {
-      return fallback;
-    }
+      return new Set(Array.isArray(stored) ? stored.filter((id) => typeof id === "string") : []);
+    } catch { return fallback; }
   }
-
-  let readIds = loadReadIds();
 
   function render() {
     let unread = 0;
-    items.forEach((item) => {
+    items().forEach((item) => {
       const isRead = readIds.has(item.dataset.notificationId);
       item.classList.toggle("is-read", isRead);
       const button = item.querySelector("[data-mark-read]");
@@ -29,38 +27,63 @@ export function initNotifications() {
         button.disabled = isRead;
         button.setAttribute("aria-label", "Mark as read: " + item.querySelector("h3").textContent);
       }
-      if (!isRead) unread += 1;
+      if (!isRead) unread++;
     });
     bell.classList.toggle("has-unread", unread > 0);
-    bell.setAttribute("aria-label", unread ?
-      "Notifications: " + unread + " unread notification" + (unread === 1 ? "" : "s") :
-      "Notifications: all read");
+    bell.setAttribute("aria-label", unread ? "Notifications: " + unread + " unread notification" + (unread === 1 ? "" : "s") : "Notifications: all read");
     markAll.disabled = unread === 0;
   }
 
   function markRead(ids) {
-    // Merge the latest stored IDs so another tab's read state is not overwritten.
-    loadReadIds().forEach((id) => readIds.add(id));
+    load().forEach((id) => readIds.add(id));
     ids.forEach((id) => readIds.add(id));
     render();
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...readIds]));
-    } catch {
-      // Reading notifications still works for this session without storage.
-    }
+    try { localStorage.setItem(storageKey, JSON.stringify([...readIds].slice(-500))); } catch { /* Session-only read state. */ }
   }
 
-  items.forEach((item) => {
-    item.querySelector("[data-mark-read]")?.addEventListener("click", () => {
-      markRead([item.dataset.notificationId]);
-    });
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mark-read]");
+    if (button) markRead([button.closest("[data-notification-id]").dataset.notificationId]);
+    if (event.target.closest("[data-achievement-link]")) bell.click();
   });
-  markAll.addEventListener("click", () => markRead(knownIds));
+  markAll.addEventListener("click", () => markRead(items().map((item) => item.dataset.notificationId)));
   window.addEventListener("storage", (event) => {
-    if (event.key === storageKey || event.key === null) {
-      readIds = loadReadIds(readIds);
-      render();
-    }
+    if (event.key === storageKey || event.key === null) { readIds = load(readIds); render(); }
+  });
+  document.addEventListener("vladlin:achievements", (event) => {
+    const { session, achievements: names } = event.detail;
+    list.querySelectorAll("[data-session-achievement]").forEach((item) => {
+      const name = item.dataset.notificationId.split(":").pop();
+      if (item.dataset.sessionAchievement !== session || !Object.hasOwn(achievements, name)) item.remove();
+    });
+    names.forEach((name) => {
+      if (!achievements[name]) return;
+      const id = session + ":" + name;
+      if (items().some((item) => item.dataset.notificationId === id)) return;
+      const item = document.createElement("li");
+      item.className = "notification-item";
+      item.dataset.notificationId = id;
+      item.dataset.sessionAchievement = session;
+      const header = document.createElement("div");
+      header.className = "notification-item-header";
+      const title = document.createElement("h3");
+      title.textContent = achievements[name][0];
+      const read = document.createElement("button");
+      read.type = "button";
+      read.className = "notification-read-action";
+      read.dataset.markRead = "";
+      read.textContent = "Mark as read";
+      header.append(title, read);
+      const description = document.createElement("p");
+      description.textContent = achievements[name][1];
+      const link = document.createElement("a");
+      link.href = "#analytics";
+      link.dataset.achievementLink = "";
+      link.textContent = "See your session in Analytics";
+      item.append(header, description, link);
+      list.prepend(item);
+    });
+    render();
   });
   render();
 }

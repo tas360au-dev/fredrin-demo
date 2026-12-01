@@ -1,0 +1,13 @@
+.dev/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.idea/
+codex-activity/
+/tests/
+/scripts/dev.py
+/scripts/dev-router.php
+/scripts/package.py
+/DEPLOY.md

@@ -55,6 +55,14 @@ export function initThemeSettings(accountPanels) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
   const context = canvas.getContext("2d", { willReadFrequently: true });
+  const emit = (name, properties = {}) => document.dispatchEvent(new CustomEvent("vladlin:track", { detail: { name, properties } }));
+  let didSave = false;
+  const changedCount = () => {
+    if (!draft || !baseline) return 0;
+    return ["dark", "light"].reduce((count, base) => count + [...new Set([
+      ...Object.keys(baseline.colors[base]), ...Object.keys(draft.colors[base])
+    ])].filter((name) => baseline.colors[base][name] !== draft.colors[base][name]).length, 0);
+  };
   let draft;
   let baseline;
   let tokens = [];
@@ -209,6 +217,8 @@ export function initThemeSettings(accountPanels) {
     status.textContent = "Changes are previewed until you save.";
     render();
     dialog.showModal();
+    didSave = false;
+    emit("theme_editor_opened");
   }
 
   function requestClose() {
@@ -241,6 +251,7 @@ export function initThemeSettings(accountPanels) {
   baseButtons.forEach((button) => button.addEventListener("click", () => {
     if (draft.base === button.dataset.themeBase) return;
     draft.base = button.dataset.themeBase;
+    emit("theme_changed", { base: draft.base, source: "editor" });
     theme.preview(draft, {
       animate: true,
       onApply: () => {
@@ -257,7 +268,12 @@ export function initThemeSettings(accountPanels) {
     status.textContent = "Original " + draft.base + " colors restored. Save to keep this change.";
   });
   dialog.querySelector("#theme-save").addEventListener("click", () => {
-    if (theme.save(draft, baseline)) requestClose();
+    const changed = changedCount();
+    if (theme.save(draft, baseline)) {
+      didSave = true;
+      if (changed) emit("theme_saved", { changed_tokens: changed });
+      requestClose();
+    }
     else {
       draft = theme.getState();
       baseline = theme.getState();
@@ -277,6 +293,7 @@ export function initThemeSettings(accountPanels) {
     requestClose();
   });
   dialog.addEventListener("close", () => {
+    emit("theme_editor_closed", { saved: didSave, changed: didSave || changedCount() > 0 || draft?.base !== baseline?.base });
     dialog.classList.remove("is-closing");
     theme.restore();
     draft = null;
