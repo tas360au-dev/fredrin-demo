@@ -1,5 +1,5 @@
 import { getMeoPresence } from "./cat.js";
-import { analyticsRequest } from "./analytics-request.js";
+import { analyticsRequest, analyticsRetryDelay } from "./analytics-request.js";
 
 const STORAGE = "vladlin-analytics-v1";
 const QUEUE = "vladlin-event-queue-v1";
@@ -136,7 +136,6 @@ export function initAnalytics(navigation = null) {
   let ready = ensureIdentity().then(() => {
     append("session_start", {}, section);
     if (navigation) append("section_view", { previous: "none" }, section);
-    void refresh();
   }).catch(() => {
     identity = { visitor: uuid(), session: { id: uuid(), started: Date.now(), last: Date.now() } };
     append("session_start", {}, section);
@@ -175,7 +174,7 @@ export function initAnalytics(navigation = null) {
 
   function schedule(delay = 1500) {
     clearTimeout(flushTimer);
-    flushTimer = setTimeout(flush, delay);
+    flushTimer = setTimeout(flush, Math.max(delay, analyticsRetryDelay()));
   }
 
   function acceptMeoClock(snapshot, session, document) {
@@ -200,6 +199,7 @@ export function initAnalytics(navigation = null) {
 
   async function flush(beacon = false) {
     if (!identity || !queue.length) return;
+    if (analyticsRetryDelay()) { if (!beacon) schedule(); return; }
     if (beacon) {
       const group = queue.filter((item) => item.context.session === queue[0].context.session).slice(0, 50);
       const body = JSON.stringify({ ...group[0].context, document: documentId, events: group.map((item) => item.event) });
@@ -239,7 +239,7 @@ export function initAnalytics(navigation = null) {
             notify();
             return;
           }
-          throw new Error("Sending failed; will retry");
+          throw new Error(result.error ?? "Sending failed; will retry");
         }
         const accepted = new Set(result.accepted);
         queue = queue.filter((item) => !accepted.has(item.event.id));
@@ -326,7 +326,7 @@ export function initAnalytics(navigation = null) {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ visitor: identity.visitor, session, document })
     });
-    if (!response.ok) throw new Error("Meo analytics is temporarily unavailable.");
+    if (!response.ok) throw new Error(result.error ?? "Meo analytics is temporarily unavailable.");
     acceptMeoClock(result.meo_clock, session, document);
     return { ...result, localDocument: document };
   }

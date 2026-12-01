@@ -59,9 +59,13 @@ function rate_limit(int $events = 0, bool $request = true): void
     if ($handle === false) throw new \RuntimeException('API limiter unavailable.');
     @chmod($path, 0600);
     try {
-        if (!flock($handle, LOCK_EX | LOCK_NB)) {
-            header('Retry-After: 1');
-            respond(['error' => 'API is busy. Please retry.', 'code' => 'rate_limit'], 429);
+        $lockDeadline = hrtime(true) + 50_000_000;
+        while (!flock($handle, LOCK_EX | LOCK_NB)) {
+            if (hrtime(true) >= $lockDeadline) {
+                header('Retry-After: 1');
+                respond(['error' => 'API is busy. Please retry.', 'code' => 'rate_limit'], 429);
+            }
+            usleep(1000);
         }
         $raw = stream_get_contents($handle, 131073);
         if ($raw === false || strlen($raw) > 131072) throw new \RuntimeException('Invalid API limiter state.');

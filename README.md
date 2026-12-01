@@ -7,7 +7,7 @@ Run in Ubuntu WSL from the project directory:
     python3 scripts/dev.py setup
     python3 scripts/dev.py start
 
-Open http://localhost:8089/fredlin/. Stop with `python3 scripts/dev.py stop`; the local database is preserved. Do not serve the repository with a plain static server after creating local credentials.
+Open http://localhost:8089/fredrin/. Stop with `python3 scripts/dev.py stop`; the local database is preserved. Do not serve the repository with a plain static server after creating local credentials.
 
 The development tools keep MySQL, its data and credentials under ignored `.dev/`, without changing system packages, Apache, PHP or Docker. See [DEPLOY.md](DEPLOY.md) for status checks and transfer to the existing production server. Analytics records real interactions, sessions and achievements. Apply the database schema with `php scripts/migrate.php`. Meo Analytics shares the About cat through localStorage and measures visible coding time in focused browser tabs.
 
@@ -70,7 +70,7 @@ The API checks create isolated test visitors and remove only their records after
 Browser checks mock event ingestion, so they do not add test traffic to the dashboard.
 They use an existing Playwright installation; set PLAYWRIGHT_MODULE to its module path
 and CHROME_PATH to an existing Chrome executable when needed. ANALYTICS_BASE can
-override the default http://localhost:8089/fredlin/.
+override the default http://localhost:8089/fredrin/.
 
 The What the data says block shows simple facts from the first session: most visited
 sections, most opened projects, and Contact views alongside actual contact selections.

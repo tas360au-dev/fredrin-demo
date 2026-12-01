@@ -417,9 +417,9 @@ export function initAnalyticsDashboard(navigation, tracker) {
       // Keep loaded pages and open timelines, but refresh a disclosure when opened.
       const opened = (name) => find('[data-detail="' + name + '"]')?.open;
       const tasks = [];
-      if (full || opened("sessions")) tasks.push(loadSessions(false, !full));
-      if (full || opened("events")) tasks.push(loadEvents(false, !full));
-      if (full || opened("errors")) tasks.push(loadErrors());
+      if (opened("sessions")) tasks.push(loadSessions(false, !full));
+      if (opened("events")) tasks.push(loadEvents(false, !full));
+      if (opened("errors")) tasks.push(loadErrors());
       for (const [target, id] of Object.entries(openSessions)) {
         if (id && (full || opened(target === "error-detail" ? "errors" : "sessions")))
           tasks.push(loadSession(id, target, true));
