@@ -1,7 +1,15 @@
 Options -Indexes
+
+ErrorDocument 403 /fredrin/403.html
+ErrorDocument 404 /fredrin/404.html
+
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>
 RewriteEngine On
+
+RewriteCond %{ENV:REDIRECT_STATUS} !^403$
+RewriteRule ^403\.html$ - [R=403,L]
+
 RewriteRule "(^|/)\." - [F]
 RewriteRule "^(app|database|scripts|tests|codex-activity)(/|$)" - [F]
