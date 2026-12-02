@@ -8,8 +8,24 @@ ErrorDocument 404 /fredrin/404.html
 </FilesMatch>
 RewriteEngine On
 
+# Real HTML routes; query strings and legacy fragments are preserved.
+# Match normalized paths; encoded aliases must not expose the HTML template.
+RewriteRule ^index\.(?:html|php)$ /fredrin/ [R=301,L]
+RewriteRule ^about/?$ /fredrin/ [R=301,L]
+RewriteRule ^(projects|experience|skills|contact|analytics)$ /fredrin/$1/ [R=301,L]
+RewriteRule ^(?:$|(?:projects|experience|skills|contact|analytics)/$) index.php [END]
+
+RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteRule ^404\.html$ - [R=404,L]
+
 RewriteCond %{ENV:REDIRECT_STATUS} !^403$
 RewriteRule ^403\.html$ - [R=403,L]
 
 RewriteRule "(^|/)\." - [F]
 RewriteRule "^(app|database|scripts|tests|codex-activity)(/|$)" - [F]
+
+<IfModule mod_mime.c>
+    AddType text/plain .txt
+    AddType application/xml .xml
+    AddCharset UTF-8 .txt .xml
+</IfModule>

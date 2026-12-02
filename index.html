@@ -2,26 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <base href="/fredrin/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
     <link rel="icon" href="assets/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="assets/favicon-16x16.png" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
-    <title>Vlad Vovk - Design, Code &amp; AI · About</title>
+    <title>Vlad Vovk — Product Design, UX/UI, Code &amp; AI</title>
+    <!-- portfolio:metadata -->
     <script src="theme.js"></script>
     <script src="js/sidebar-layout.js"></script>
     <link rel="stylesheet" href="themes.css" />
-    <link rel="stylesheet" href="styles.css?v=20261201-analytics-fixes-1" />
+    <link rel="stylesheet" href="styles.css?v=20261202-seo-1" />
     <link rel="stylesheet" href="theme-settings.css" />
     <link rel="stylesheet" href="analytics.css?v=20261201-analytics-fixes-1" />
-    <script src="navigation.js" type="module"></script>
+    <script src="navigation.js?v=20261202-seo-1" type="module"></script>
+      <noscript><link rel="stylesheet" href="nojs.css" /></noscript>
   </head>
   <body>
     <aside id="project-sidebar" class="project-sidebar" aria-label="Project navigation">
       <div id="sidebar-content" class="sidebar-content">
         <div class="sidebar-header">
-          <a class="sidebar-logo" href="#about" aria-label="Vlad Vovk — About">
+          <a class="sidebar-logo" href="/fredrin/" aria-label="Vlad Vovk — About">
             <span class="sidebar-logo-mark" aria-hidden="true"></span>
           </a>
           <button class="mobile-drawer-close" type="button" aria-label="Close navigation" hidden>
@@ -34,7 +37,7 @@
         </button>
 
         <div id="sidebar-projects">
-          <a class="project-row" href="#projects">
+          <a class="project-row" href="/fredrin/projects/">
             <span class="project-dot"></span>
             <strong>fredrin-demo</strong>
           </a>
@@ -68,27 +71,27 @@
           <span>About</span>
         </button>
         <div class="nav-links">
-          <a class="active" href="#about" id="nav-about" aria-controls="about" aria-current="page">
+          <a class="active" href="/fredrin/" id="nav-about" aria-controls="about" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v12H8l-4 3Z" /></svg>
             <span>About</span>
           </a>
-          <a href="#projects" id="nav-projects" aria-controls="projects">
+          <a href="/fredrin/projects/" id="nav-projects" aria-controls="projects">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v9m7-9v16m7-16v9" /></svg>
             <span>Projects</span>
           </a>
-          <a href="#experience" id="nav-experience" aria-controls="experience">
+          <a href="/fredrin/experience/" id="nav-experience" aria-controls="experience">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0M12 12v3" /></svg>
             <span>Experience</span>
           </a>
-          <a href="#skills" id="nav-skills" aria-controls="skills">
+          <a href="/fredrin/skills/" id="nav-skills" aria-controls="skills">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 8-4 4 4 4m12-8 4 4-4 4M14 5l-4 14" /></svg>
             <span>Skills</span>
           </a>
-          <a href="#contact" id="nav-contact" aria-controls="contact">
+          <a href="/fredrin/contact/" id="nav-contact" aria-controls="contact">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             <span>Contact</span>
           </a>
-          <a href="#analytics" id="nav-analytics" aria-controls="analytics">
+          <a href="/fredrin/analytics/" id="nav-analytics" aria-controls="analytics">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8" /></svg>
             <span>Analytics</span>
           </a>
@@ -104,7 +107,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
           </button>
           <button class="avatar" type="button" aria-label="Account menu" aria-expanded="false" aria-controls="profile-menu">
-            <img src="assets/profile-avatar.jpg" alt="" />
+            <img src="assets/profile-avatar.jpg" alt="" width="32" height="32" decoding="async" />
           </button>
           <section id="notifications-panel" class="profile-menu notifications-panel" aria-labelledby="notifications-heading" aria-hidden="true" inert>
             <header class="notifications-header">
@@ -132,7 +135,7 @@
           </section>
           <div id="profile-menu" class="profile-menu" role="region" aria-label="Account details" aria-hidden="true" inert>
             <a class="profile-email" data-contact-method="email" data-contact-placement="profile" href="mailto:sairix@gmail.com">
-              <span class="profile-menu-avatar"><img src="assets/profile-avatar.jpg" alt="" /></span>
+              <span class="profile-menu-avatar"><img src="assets/profile-avatar.jpg" alt="" width="32" height="32" decoding="async" /></span>
               <span>sairix@gmail.com</span>
             </a>
             <button id="theme-settings-open" class="profile-menu-action" type="button" aria-haspopup="dialog" aria-controls="theme-settings">
@@ -623,6 +626,7 @@
       </section>
 
       <section id="projects" aria-labelledby="nav-projects" hidden>
+        <h1 class="sr-only">Projects by Vlad Vovk</h1>
         <section class="board" aria-label="Project Kanban board">
           <details class="column backlog-column" aria-labelledby="column-backlog" open>
             <summary class="column-header">
@@ -631,7 +635,7 @@
             </summary>
             <div class="column-body">
             <div class="column-cards">
-              <details class="ticket-card project-card" data-project="your-next-project" open>
+              <details class="ticket-card project-card" id="project-your-next-project" data-project="your-next-project" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Your Next Project</h3>
@@ -654,7 +658,7 @@
             </summary>
             <div class="column-body">
             <div class="column-cards">
-              <details class="ticket-card project-card" data-project="tas360" open>
+              <details class="ticket-card project-card" id="project-tas360" data-project="tas360" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Tas360</h3>
@@ -673,7 +677,7 @@
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" data-project="bentar8" open>
+              <details class="ticket-card project-card" id="project-bentar8" data-project="bentar8" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Bentar8</h3>
@@ -691,7 +695,7 @@
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" data-project="bentar8processor" open>
+              <details class="ticket-card project-card" id="project-bentar8processor" data-project="bentar8processor" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Bentar8Processor</h3>
@@ -709,7 +713,7 @@
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" data-project="balibase" open>
+              <details class="ticket-card project-card" id="project-balibase" data-project="balibase" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>BaliBase</h3>
@@ -746,7 +750,7 @@
             </summary>
             <div class="column-body">
             <div class="column-cards">
-              <details class="ticket-card project-card" data-project="urban-cms" open>
+              <details class="ticket-card project-card" id="project-urban-cms" data-project="urban-cms" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Urban CMS</h3>
@@ -764,7 +768,7 @@
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" data-project="compass" open>
+              <details class="ticket-card project-card" id="project-compass" data-project="compass" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Compass</h3>
@@ -785,7 +789,7 @@
                               </div>
               </details>
               
-              <details class="ticket-card project-card" data-project="hamilton-centre" open>
+              <details class="ticket-card project-card" id="project-hamilton-centre" data-project="hamilton-centre" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Hamilton Centre</h3>
@@ -805,7 +809,7 @@
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" data-project="bridge-partners" open>
+              <details class="ticket-card project-card" id="project-bridge-partners" data-project="bridge-partners" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Bridge Partners</h3>
@@ -825,7 +829,7 @@
                 </div>
                               </div>
               </details>
-              <details class="ticket-card project-card" data-project="previous-portfolio" open>
+              <details class="ticket-card project-card" id="project-previous-portfolio" data-project="previous-portfolio" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Previous Portfolio</h3>
@@ -854,7 +858,7 @@
             <div class="column-body">
             <div class="column-cards">
               
-              <details class="ticket-card project-card" data-project="enlang" open>
+              <details class="ticket-card project-card" id="project-enlang" data-project="enlang" open>
                 <summary class="ticket-title-row">
                   <span class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Enlang</h3>

@@ -1,0 +1,33 @@
+# Vlad Vovk — Design, Code & AI
+
+> Portfolio of Vlad Vovk, a product designer and developer with 20+ years across product design, UX/UI and development. His work combines design, code, content, AI and practical product delivery.
+
+Australian citizen based in Bali, Indonesia (UTC+8).
+
+## Portfolio
+
+- [About Vlad Vovk](https://vladis.dev/fredrin/): Background, approach, education, recognition and location.
+- [Projects](https://vladis.dev/fredrin/projects/): Tas360, Bentar8, Bentar8Processor, BaliBase, Urban CMS, Compass, Hamilton Centre, Bridge Partners, previous portfolio and Enlang.
+- [Experience](https://vladis.dev/fredrin/experience/): Urban CGI, Tas360, Grade Creative, Enlang and Telemark IT.
+- [Skills](https://vladis.dev/fredrin/skills/): Design and UX, frontend development, AI and automation, platforms, infrastructure, analytics and SEO.
+- [Contact](https://vladis.dev/fredrin/contact/): Email, LinkedIn and WhatsApp.
+
+## Selected project overviews and case studies
+
+- [Tas360](https://vladis.dev/tas360.html): Exploring Tasmania through 360-degree panoramas and location-based discovery.
+- [Bentar8Processor](https://vladis.dev/bentarprocessor.html): Automated panorama processing and AI-assisted production workflows.
+- [BaliBase](https://vladis.dev/balibase.html): AI-assisted CRM for business lead discovery, contacts and outreach.
+- [Compass](https://vladis.dev/old/compass.html): UX analytics and iterative interface optimisation.
+- [Hamilton Centre](https://vladis.dev/old/hamilton.html): Responsive website design and reusable UI components.
+- [Bridge Partners](https://vladis.dev/old/bp.html): Mobile app user flows, wireframes and an interactive prototype.
+
+## Public contact
+
+- Email: sairix@gmail.com
+- LinkedIn: https://www.linkedin.com/in/vla-dis/
+
+## Site information
+
+- [Sitemap](https://vladis.dev/fredrin/sitemap.xml)
+- Canonical portfolio: https://vladis.dev/fredrin/
+- Main content language: English

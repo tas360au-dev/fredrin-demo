@@ -1,0 +1,11 @@
+/* Native links stay usable when scripting is unavailable. */
+.account-actions, .sidebar-rail, .sidebar-resize { display: none; }
+@media (max-width: 900px) {
+  .project-sidebar, .mobile-menu-toggle, .mobile-section-toggle { display: none; }
+  .top-nav .nav-links {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .top-nav .nav-links a { flex-shrink: 0; }
+}

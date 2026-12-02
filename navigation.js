@@ -1,6 +1,6 @@
 import { initAnalytics } from "./js/analytics.js";
 import { initAnalyticsDashboard } from "./js/analytics-dashboard.js";
-import { initNavigation } from "./js/navigation.js";
+import { initNavigation } from "./js/navigation.js?v=20261202-seo-1";
 import { initSidebar } from "./js/sidebar.js";
 import { initAccountPanels } from "./js/account-panels.js";
 import { initNotifications } from "./js/notifications.js";

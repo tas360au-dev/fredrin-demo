@@ -1,1 +1,5 @@
 LimitRequestBody 65536
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex"
+</IfModule>

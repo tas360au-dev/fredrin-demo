@@ -1,6 +1,6 @@
 # fredrin-demo
 
-Portfolio built with HTML, CSS and native JavaScript modules. No front-end build step. The analytics environment uses PHP and MySQL.
+Portfolio built with HTML, CSS and native JavaScript modules. PHP renders each public route from one shared HTML source; there is no front-end build step. The analytics environment uses PHP and MySQL.
 
 Run in Ubuntu WSL from the project directory:
 
@@ -13,16 +13,20 @@ The development tools keep MySQL, its data and credentials under ignored `.dev/`
 
 ## Files
 
-- index.html: portfolio content, navigation, project cards and the cat illustration.
+- index.html: shared portfolio source: content, navigation, project cards and the cat illustration.
+- index.php: public PHP entry point for the portfolio routes.
+- app/portfolio.php and app/seo.php: shared route data, HTML rendering, metadata and Schema.org.
+- js/seo.js: metadata updates during browser navigation.
+- nojs.css: native navigation fallback when JavaScript is unavailable.
 - 404.html: generic Page not found page with a Homepage link.
-- 403.html: Urban CMS unavailable message with a Back link to Projects; a static page with no server status configuration.
+- 403.html: Urban CMS unavailable message with a Back link to Projects; served with HTTP 403 through Apache.
 - themes.css: shared palette, semantic color tokens and light-theme overrides.
 - styles.css: component styles grouped by section, followed by responsive rules and reduced-motion overrides.
 - theme.js: early theme initialization, custom color overrides, persistence and the shared theme API. It loads before styles to apply the saved theme before rendering.
 - theme-settings.css: profile settings entry and responsive color-editor dialog.
 - js/theme-settings.js: color discovery, live preview, color and opacity editing, save, cancel and reset.
 - navigation.js: application entry point that initializes independent UI features.
-- js/navigation.js: hash navigation, page title and keyboard shortcuts.
+- js/navigation.js: path navigation, legacy hash compatibility, metadata and keyboard shortcuts.
 - js/analytics-metrics-guide.js: metric definitions, collection/privacy pills and the nested event glossary.
 - js/sidebar.js: project-group collapse and project navigation.
 - js/sidebar-layout.js: early restoration of desktop sidebar width and collapsed state, pointer and keyboard resizing, and Ctrl+\ toggle.
@@ -43,7 +47,7 @@ The settings dialog enters and exits in 150 ms, respecting reduced-motion prefer
 
 Experience entries, Skills cards and project tags assign shared palette colors with data-color. The mapping is declared once in styles.css. Skills cards also use stable data-category identifiers, and project tags use data-tag identifiers, so moving cards or editing labels does not change their colors.
 
-About is the default section when no valid hash is supplied. Direct section links continue to work.
+About is served at /fredrin/. Other sections use /fredrin/projects/, /fredrin/experience/, /fredrin/skills/, /fredrin/contact/ and /fredrin/analytics/. Legacy #about, #projects, #experience, #skills, #contact and #analytics links continue to work and are replaced in browser history with their canonical path, preserving query parameters.
 
 At widths up to 900px, navigation moves into the drawer and Projects becomes nested vertical accordions. Backlog and its card start expanded; other columns start collapsed. User accordion choices are retained when switching between desktop and mobile layouts. At widths up to 640px, About, Skills and the Experience timeline use a single-column layout. Desktop project cards remain expanded.
 
@@ -170,3 +174,78 @@ statistics still use current all-time totals.
 Cumulative updates are sent every 10 seconds and when Meo stops, the tab loses
 focus/visibility, or the page closes. Replays add nothing. Queued updates survive
 reloads; unacknowledged/offline time remains subject to the existing server bound.
+
+
+## SEO, social previews and AI-readable content
+
+Deploy this version through the usual Git workflow. Existing Apache/PHP and
+the application's .htaccess handle the routes immediately after git pull.
+There is no build, new dependency, database migration or service restart for
+this change. mod_rewrite and AllowOverride must already be enabled as described
+in the deployment instructions.
+
+Every section returns its selected content, title, description, canonical URL,
+Open Graph, Twitter Card and JSON-LD in the original HTTP response. Browser
+navigation updates the same metadata without reloading the document. All
+visitors and crawlers receive the same HTML. Native links work without
+JavaScript, including on mobile.
+
+The main canonical URL is https://vladis.dev/fredrin/. The old /fredrin/#...
+links are preserved with history.replaceState; URL fragments are handled in
+the browser because they are never sent to the server. Query parameters are
+retained. Direct index.html, index.php and about aliases redirect to the main
+URL with HTTP 301. Section URLs without a trailing slash redirect to their
+canonical form. The 403 and 404 documents retain their error status and noindex.
+
+Public portfolio pages allow indexing and large image previews. Analytics
+uses noindex, follow in both its HTML and HTTP response. API responses use a
+noindex header when Apache mod_headers is available.
+
+Structured data connects Person, WebSite and the current WebPage. About uses
+ProfilePage, Contact uses ContactPage and Projects uses CollectionPage with
+an ItemList of CreativeWork entries. Project names and descriptions are
+derived from the HTML cards, excluding the invitation placeholder. Permanent
+project anchors are available as /fredrin/projects/#project-tas360, etc.
+
+Five 1200x630 PNG previews live in assets/og/. Their editable HTML source is
+scripts/og-preview.html. Regenerate locally with node scripts/render-og.cjs,
+using an existing Playwright installation (PLAYWRIGHT_MODULE and CHROME_PATH
+are supported). Commit the generated PNGs with source changes; production
+does not run the generator.
+
+The sitemap is https://vladis.dev/fredrin/sitemap.xml. It contains the five
+indexable portfolio routes, excluding Analytics, aliases and errors.
+Submit it in Google Search Console and Bing Webmaster Tools after deployment.
+
+Crawler permissions are controlled by https://vladis.dev/robots.txt at the
+domain root, outside this repository. A robots.txt under /fredrin/ would not
+control crawlers. If the existing root policy permits /fredrin/, no change is
+needed to deploy. For automatic sitemap discovery, an optional addition to
+the existing root robots.txt is:
+
+    Sitemap: https://vladis.dev/fredrin/sitemap.xml
+
+This repository does not alter the parent site's crawler or training policy.
+llms.txt is an optional plain-text guide to the public portfolio and its
+existing case studies. The HTML content remains the primary source.
+
+Run python3 scripts/check-seo.py to verify the real .htaccess rules with an
+isolated Apache/PHP process on a temporary loopback port. The check covers
+routes, redirects, metadata, JSON-LD, image dimensions, sitemap, crawler
+parity, error statuses and private-path denials without touching analytics.
+
+Set SEO_BROWSER=1 to include scripts/check-navigation.cjs in that Apache
+check, or run the browser script against an existing development server
+with SEO_BASE. Browser checks mock all analytics traffic and cover old
+hash links, parameters, reloads, Back/Forward, keyboard shortcuts, mobile,
+no-JavaScript navigation and metadata consistency.
+
+
+The focused Meo clock regression is tracked in scripts/check-meo-clock.cjs.
+Run it with node scripts/check-meo-clock.cjs against the local development
+server (ANALYTICS_BASE or SEO_BASE can override its URL; PLAYWRIGHT_MODULE
+and CHROME_PATH select an existing browser installation). All API traffic
+and page-close beacons are mocked. It verifies independent visitors, reloads,
+stale receipts and session renewal. Comparisons account for coding time
+that continues during requests and for local time not yet acknowledged by
+the server.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1" />
+  <title>Portfolio social preview source</title>
+  <link rel="stylesheet" href="../themes.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+    body { background: var(--page); color: var(--text); font-family: Arial, sans-serif; }
+    .card { position: relative; width: 1200px; height: 630px; padding: 60px 72px; }
+    header { display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+    .logo { width: 90px; height: 31px; }
+    .category { display: flex; align-items: center; gap: 14px;
+      color: var(--text-description); font-size: 13px; line-height: 1.5;
+      letter-spacing: 2px; text-transform: uppercase; }
+    .category::before { content: ""; width: 20px; height: 1px; background: var(--amber); }
+    .copy { position: absolute; left: 72px; top: 228px; z-index: 1; max-width: 660px; }
+    h1 { margin: 0 0 16px; font-size: 54px; font-weight: 500; line-height: 1.1; letter-spacing: -1.8px; }
+    .tagline { margin: 0; color: var(--text); font-size: 26px; line-height: 1.35; letter-spacing: -.4px; }
+    .summary { margin: 28px 0 0; max-width: 560px; color: var(--text-description); font-size: 20px; line-height: 1.55; }
+    .art { position: absolute; right: 80px; bottom: 166px; width: 280px; height: 210px; overflow: hidden; }
+    .art img { position: absolute; width: 432px; max-width: none; left: -78px; top: 0; image-rendering: pixelated; }
+    footer { position: absolute; left: 72px; right: 72px; bottom: 48px; padding-top: 20px;
+      border-top: 1px solid var(--line); display: flex; justify-content: space-between;
+      font-size: 14px; line-height: 1.5; letter-spacing: .15px; color: var(--text-description); }
+    footer strong { color: var(--text-description); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header><img class="logo" src="../assets/vlad-logo.svg" alt="" /><span class="category" id="category">Portfolio</span></header>
+    <div class="copy">
+      <h1>Vlad Vovk</h1>
+      <p class="tagline">Design, Code &amp; AI</p>
+      <p class="summary" id="summary">Digital products.<br>From complex ideas to working experiences.</p>
+    </div>
+    <div class="art"><img src="../assets/about-cat.webp" alt="" /></div>
+    <footer><strong id="url">vladis.dev/fredrin/</strong><span>Product Design · UX/UI · Development</span></footer>
+  </main>
+  <script>
+    const id = new URLSearchParams(location.search).get("section") || "about";
+    const previews = {
+      about: ["Portfolio", "Digital products.<br>From complex ideas to working experiences."],
+      projects: ["Selected projects", "Immersive platforms, content systems<br>and AI-assisted workflows."],
+      experience: ["Experience", "20+ years across product design,<br>UX/UI and development."],
+      skills: ["Skills", "Design, frontend, AI, automation<br>and the tools that connect them."],
+      contact: ["Get in touch", "Have a product, platform<br>or complex idea to work through?"]
+    };
+    const [label, summary] = previews[id] || previews.about;
+    document.getElementById("category").textContent = label;
+    document.getElementById("summary").innerHTML = summary;
+    document.getElementById("url").textContent = "vladis.dev/fredrin/" + (id === "about" ? "" : id + "/");
+  </script>
+</body>
+</html>

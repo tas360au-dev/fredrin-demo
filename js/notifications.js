@@ -77,7 +77,7 @@ export function initNotifications() {
       const description = document.createElement("p");
       description.textContent = achievements[name][1];
       const link = document.createElement("a");
-      link.href = "#analytics";
+      link.href = "/fredrin/analytics/";
       link.dataset.achievementLink = "";
       link.textContent = "See your session in Analytics";
       item.append(header, description, link);
