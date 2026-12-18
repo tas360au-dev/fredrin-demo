@@ -178,7 +178,7 @@ def verify(base):
         assert 'href="/fredrin/analytics/"' in source
 
     projects = json.loads(pages["projects"].scripts["structured-data"])["@graph"][3]
-    assert projects["numberOfItems"] == 10
+    assert projects["numberOfItems"] == 11
     for index, entry in enumerate(projects["itemListElement"], 1):
         assert entry["position"] == index
         assert entry["item"]["name"] and entry["item"]["description"]

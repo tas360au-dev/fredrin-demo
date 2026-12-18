@@ -1,6 +1,6 @@
 export const meoIcon = '<path d="m5 9-1-6 6 4h4l6-4-1 6a8 8 0 1 1-14 0Z"/><path d="m11 13.25 1 1 1-1Zm1 1v1m-1.5.5 1.5-.5 1.5.5"/>';
 export const sections = { about: "About", projects: "Projects", experience: "Experience", skills: "Skills", contact: "Contact", analytics: "Analytics", error: "Unavailable page" };
-export const projects = { "your-next-project": "Your Next Project", tas360: "Tas360", bentar8: "Bentar8", bentar8processor: "Bentar8Processor", balibase: "BaliBase", "urban-cms": "Urban CMS", compass: "Compass", "hamilton-centre": "Hamilton Centre", "bridge-partners": "Bridge Partners", "previous-portfolio": "Previous Portfolio", enlang: "Enlang" };
+export const projects = { "your-next-project": "Your Next Project", tas360: "Tas360", "tas360-atlas": "Tas360 Atlas", bentar8: "Bentar8", bentar8processor: "Bentar8Processor", balibase: "BaliBase", "urban-cms": "Urban CMS", compass: "Compass", "hamilton-centre": "Hamilton Centre", "bridge-partners": "Bridge Partners", "previous-portfolio": "Previous Portfolio", enlang: "Enlang" };
 export const achievements = {
   found_404: ["Oops Engineer", "Find the 404 page."],
   light_mode: ["The Bright Knight", "Switch to light mode."],

@@ -7,7 +7,7 @@ Australian citizen based in Bali, Indonesia (UTC+8).
 ## Portfolio
 
 - [About Vlad Vovk](https://vladis.dev/fredrin/): Background, approach, education, recognition and location.
-- [Projects](https://vladis.dev/fredrin/projects/): Tas360, Bentar8, Bentar8Processor, BaliBase, Urban CMS, Compass, Hamilton Centre, Bridge Partners, previous portfolio and Enlang.
+- [Projects](https://vladis.dev/fredrin/projects/): Tas360, Tas360 Atlas, Bentar8, Bentar8Processor, BaliBase, Urban CMS, Compass, Hamilton Centre, Bridge Partners, previous portfolio and Enlang.
 - [Experience](https://vladis.dev/fredrin/experience/): Urban CGI, Tas360, Grade Creative, Enlang and Telemark IT.
 - [Skills](https://vladis.dev/fredrin/skills/): Design and UX, frontend development, AI and automation, platforms, infrastructure, analytics and SEO.
 - [Contact](https://vladis.dev/fredrin/contact/): Email, LinkedIn and WhatsApp.
@@ -15,6 +15,7 @@ Australian citizen based in Bali, Indonesia (UTC+8).
 ## Selected project overviews and case studies
 
 - [Tas360](https://vladis.dev/tas360.html): Exploring Tasmania through 360-degree panoramas and location-based discovery.
+- [Tas360 Atlas](https://vladis.dev/tas360-atlas-case-study.html): Custom cartography for Tas360, combining art direction, geographic data and AI-assisted development.
 - [Bentar8Processor](https://vladis.dev/bentarprocessor.html): Automated panorama processing and AI-assisted production workflows.
 - [BaliBase](https://vladis.dev/balibase.html): AI-assisted CRM for business lead discovery, contacts and outreach.
 - [Compass](https://vladis.dev/old/compass.html): UX analytics and iterative interface optimisation.

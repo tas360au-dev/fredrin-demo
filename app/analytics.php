@@ -5,7 +5,7 @@ require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/security.php';
 
 const SECTIONS = ['about', 'projects', 'experience', 'skills', 'contact', 'analytics', 'error'];
-const PROJECTS = ['your-next-project', 'tas360', 'bentar8', 'bentar8processor', 'balibase',
+const PROJECTS = ['your-next-project', 'tas360', 'tas360-atlas', 'bentar8', 'bentar8processor', 'balibase',
     'urban-cms', 'compass', 'hamilton-centre', 'bridge-partners', 'previous-portfolio', 'enlang'];
 const ACHIEVEMENTS = ['found_404', 'light_mode', 'custom_theme', 'meo_finale'];
 const EVENT_NAMES = ['session_start', 'section_view', 'engagement_update', 'project_view',

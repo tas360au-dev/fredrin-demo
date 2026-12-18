@@ -23,7 +23,7 @@ function basic_facts(array $data): array
     $sessionWord = $sessions === 1 ? 'session' : 'sessions';
     $sectionNames = ['about' => 'About', 'projects' => 'Projects', 'experience' => 'Experience',
         'skills' => 'Skills', 'contact' => 'Contact', 'analytics' => 'Analytics'];
-    $projectNames = ['tas360' => 'Tas360', 'bentar8' => 'Bentar8', 'bentar8processor' => 'Bentar8Processor',
+    $projectNames = ['tas360' => 'Tas360', 'tas360-atlas' => 'Tas360 Atlas', 'bentar8' => 'Bentar8', 'bentar8processor' => 'Bentar8Processor',
         'balibase' => 'BaliBase', 'compass' => 'Compass', 'hamilton-centre' => 'Hamilton Centre',
         'bridge-partners' => 'Bridge Partners', 'previous-portfolio' => 'Previous Portfolio'];
     $facts = [];
@@ -134,7 +134,7 @@ function report(\PDO $db): array
     $data['overview']['returning_visitors'] = count($returning);
     $sessions = $data['overview']['sessions'];
     $data['overview']['average_active_ms'] = $sessions ? (int)round($data['overview']['active_ms'] / $sessions) : 0;
-    $names = ['urban-cms' => 'Urban CMS', 'tas360' => 'Tas360', 'bentar8' => 'Bentar8',
+    $names = ['urban-cms' => 'Urban CMS', 'tas360' => 'Tas360', 'tas360-atlas' => 'Tas360 Atlas', 'bentar8' => 'Bentar8',
         'bentar8processor' => 'Bentar8Processor', 'balibase' => 'BaliBase', 'compass' => 'Compass',
         'hamilton-centre' => 'Hamilton Centre', 'bridge-partners' => 'Bridge Partners',
         'previous-portfolio' => 'Previous Portfolio', 'about' => 'About', 'projects' => 'Projects',
